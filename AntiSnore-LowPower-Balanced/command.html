@@ -1,0 +1,81 @@
+<pre><font color="#26A269"><b>john@ThinkBook15IML</b></font>:<font color="#12488B"><b>~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore</b></font>$ gradle assembleDebug
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+
+<b>&gt; Task :app:stripDebugDebugSymbols</b>
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+<b>&gt; Task :app:compileDebugKotlin</b>
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:149 No value passed for parameter &apos;count&apos;.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:153 No parameter with name &apos;count&apos; found.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:166 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:147 No value passed for parameter &apos;count&apos;.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:151 No parameter with name &apos;count&apos; found.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:164 @Composable invocations can only happen from the context of a @Composable function
+
+<font color="#C01C28"><b>&gt; Task :app:compileDebugKotlin</b></font><font color="#C01C28"> FAILED</font>
+
+<font color="#C01C28">FAILURE: Build failed with an exception.</font>
+
+* What went wrong:
+Execution failed for task &apos;:app:compileDebugKotlin&apos;.
+<font color="#A2734C">&gt; </font>A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   <font color="#A2734C">&gt; </font>Compilation error. See log for more details
+
+* Try:
+<font color="#A2734C">&gt; </font>Run with <b>--stacktrace</b> option to get the stack trace.
+<font color="#A2734C">&gt; </font>Run with <b>--info</b> or <b>--debug</b> option to get more log output.
+<font color="#A2734C">&gt; </font>Run with <b>--scan</b> to get full insights.
+<font color="#A2734C">&gt; </font>Get more help at <b>https://help.gradle.org</b>.
+
+<font color="#C01C28"><b>BUILD FAILED</b></font> in 42s
+28 actionable tasks: 28 executed
+<font color="#26A269"><b>john@ThinkBook15IML</b></font>:<font color="#12488B"><b>~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore</b></font>$ nl -ba app/src/main/java/com/antisnore/app/MainActivity.kt | sed -n &apos;85,115p&apos;
+    85                          Text(if (running) &quot;麦克风正在分析环境声音&quot; else &quot;开始前请将手机放在床头附近&quot;, color = Muted)
+    86                          Button(onClick = { if (running) { context.startService(Intent(context, SnoreMonitorService::class.java).setAction(SnoreMonitorService.ACTION_STOP)); running = false } else { save(); start() } }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = if (running) Color(0xFF39445B) else Mint, contentColor = if (running) Color.White else Color(0xFF07131A))) {
+    87	                            Text(if (running) &quot;停止监测&quot; else &quot;开始整夜监测&quot;, fontWeight = FontWeight.Bold)
+    88	                        }
+    89	                    }
+    90	                }
+    91	                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    92	                    StatCard(&quot;鼾声事件&quot;, events.toString(), Modifier.weight(1f))
+    93	                    StatCard(&quot;累计监测&quot;, &quot;${totalSecs / 60} 分钟&quot;, Modifier.weight(1f))
+    94	                }
+    95	                Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
+    96	                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    97	                        Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Settings, null, tint = Mint); Spacer(Modifier.width(8.dp)); Text(&quot;触发阈值&quot;, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+    98	                        Text(&quot;判断模式&quot;, color = Muted)
+    99	                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+   100	                            SegmentedButton(selected = mode == &quot;AND&quot;, onClick = { mode = &quot;AND&quot;; save() }, shape = SegmentedButtonDefaults.itemShape(0), count = 2) { Text(&quot;全部满足 AND&quot;) }
+   101	                            SegmentedButton(selected = mode == &quot;OR&quot;, onClick = { mode = &quot;OR&quot;; save() }, shape = SegmentedButtonDefaults.itemShape(1), count = 2) { Text(&quot;任一满足 OR&quot;) }
+   102	                        }
+   103	                        SettingSlider(&quot;最短鼾声持续时间&quot;, &quot;${duration.toInt()} 秒&quot;, duration, 1f..10f, &quot;duration&quot;) { duration = it; save() }
+   104	                        SettingSlider(&quot;音量阈值（相对 dBFS）&quot;, &quot;${volume.toInt()} dBFS&quot;, volume, -55f..-10f, &quot;volume&quot;) { volume = it; save() }
+   105	                        SettingSlider(&quot;每分钟鼾声次数&quot;, &quot;${frequency.toInt()} 次/分钟&quot;, frequency, 1f..10f, &quot;frequency&quot;) { frequency = it; save() }
+   106	                        Divider(color = Color(0xFF2A3550))
+   107	                        SettingSlider(&quot;每次振动时长&quot;, &quot;${vibration.toInt()} 秒&quot;, vibration, 1f..5f, &quot;vibration&quot;) { vibration = it; save() }
+   108	                        SettingSlider(&quot;振动冷却时间&quot;, &quot;${cooldown.toInt()} 秒&quot;, cooldown, 3f..60f, &quot;cooldown&quot;) { cooldown = it; save() }
+   109	                    }
+   110	                }
+   111	                Text(&quot;工作原理&quot;, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+   112	                Text(&quot;应用使用声音强度、低频能量比例和事件持续时间估算鼾声。检测在手机本地完成，默认不保存录音。音量以 dBFS 相对值表示，并非经专业声级计校准的真实 dB SPL。&quot;, color = Muted, style = MaterialTheme.typography.bodySmall)
+   113	                Text(&quot;提示：本应用是行为提醒工具，不能诊断或治疗睡眠呼吸暂停。若有憋醒、呼吸暂停或明显白天嗜睡，请咨询医生。&quot;, color = Muted, style = MaterialTheme.typography.bodySmall)
+   114	            }
+   115	        }
+<font color="#26A269"><b>john@ThinkBook15IML</b></font>:<font color="#12488B"><b>~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore</b></font>$ gradle clean
+gradle assembleDebug
+
+<font color="#26A269"><b>BUILD SUCCESSFUL</b></font> in 2s
+1 actionable task: 1 executed
+
+<b>&gt; Task :app:stripDebugDebugSymbols</b>
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+<b>&gt; Task :app:compileDebugKotlin</b>
+w: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:127:25 &apos;fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit&apos; is deprecated. Renamed to HorizontalDivider.
+
+<font color="#26A269"><b>BUILD SUCCESSFUL</b></font> in 23s
+35 actionable tasks: 35 executed
+<font color="#26A269"><b>john@ThinkBook15IML</b></font>:<font color="#12488B"><b>~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore</b></font>$ 
+
+
+</pre>

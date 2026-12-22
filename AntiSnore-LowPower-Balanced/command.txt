@@ -1,0 +1,79 @@
+john@ThinkBook15IML:~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore$ gradle assembleDebug
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :app:compileDebugKotlin
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:149 No value passed for parameter 'count'.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:153 No parameter with name 'count' found.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:100:166 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:147 No value passed for parameter 'count'.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:151 No parameter with name 'count' found.
+e: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:101:164 @Composable invocations can only happen from the context of a @Composable function
+
+> Task :app:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 42s
+28 actionable tasks: 28 executed
+john@ThinkBook15IML:~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore$ nl -ba app/src/main/java/com/antisnore/app/MainActivity.kt | sed -n '85,115p'
+    85                          Text(if (running) "麦克风正在分析环境声音" else "开始前请将手机放在床头附近", color = Muted)
+    86                          Button(onClick = { if (running) { context.startService(Intent(context, SnoreMonitorService::class.java).setAction(SnoreMonitorService.ACTION_STOP)); running = false } else { save(); start() } }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = if (running) Color(0xFF39445B) else Mint, contentColor = if (running) Color.White else Color(0xFF07131A))) {
+    87	                            Text(if (running) "停止监测" else "开始整夜监测", fontWeight = FontWeight.Bold)
+    88	                        }
+    89	                    }
+    90	                }
+    91	                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    92	                    StatCard("鼾声事件", events.toString(), Modifier.weight(1f))
+    93	                    StatCard("累计监测", "${totalSecs / 60} 分钟", Modifier.weight(1f))
+    94	                }
+    95	                Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
+    96	                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    97	                        Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Settings, null, tint = Mint); Spacer(Modifier.width(8.dp)); Text("触发阈值", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+    98	                        Text("判断模式", color = Muted)
+    99	                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+   100	                            SegmentedButton(selected = mode == "AND", onClick = { mode = "AND"; save() }, shape = SegmentedButtonDefaults.itemShape(0), count = 2) { Text("全部满足 AND") }
+   101	                            SegmentedButton(selected = mode == "OR", onClick = { mode = "OR"; save() }, shape = SegmentedButtonDefaults.itemShape(1), count = 2) { Text("任一满足 OR") }
+   102	                        }
+   103	                        SettingSlider("最短鼾声持续时间", "${duration.toInt()} 秒", duration, 1f..10f, "duration") { duration = it; save() }
+   104	                        SettingSlider("音量阈值（相对 dBFS）", "${volume.toInt()} dBFS", volume, -55f..-10f, "volume") { volume = it; save() }
+   105	                        SettingSlider("每分钟鼾声次数", "${frequency.toInt()} 次/分钟", frequency, 1f..10f, "frequency") { frequency = it; save() }
+   106	                        Divider(color = Color(0xFF2A3550))
+   107	                        SettingSlider("每次振动时长", "${vibration.toInt()} 秒", vibration, 1f..5f, "vibration") { vibration = it; save() }
+   108	                        SettingSlider("振动冷却时间", "${cooldown.toInt()} 秒", cooldown, 3f..60f, "cooldown") { cooldown = it; save() }
+   109	                    }
+   110	                }
+   111	                Text("工作原理", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+   112	                Text("应用使用声音强度、低频能量比例和事件持续时间估算鼾声。检测在手机本地完成，默认不保存录音。音量以 dBFS 相对值表示，并非经专业声级计校准的真实 dB SPL。", color = Muted, style = MaterialTheme.typography.bodySmall)
+   113	                Text("提示：本应用是行为提醒工具，不能诊断或治疗睡眠呼吸暂停。若有憋醒、呼吸暂停或明显白天嗜睡，请咨询医生。", color = Muted, style = MaterialTheme.typography.bodySmall)
+   114	            }
+   115	        }
+john@ThinkBook15IML:~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore$ gradle clean
+gradle assembleDebug
+
+BUILD SUCCESSFUL in 2s
+1 actionable task: 1 executed
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :app:compileDebugKotlin
+w: file:///home/john/Downloads/AntiSnore-LowPower-Balanced/AntiSnore/app/src/main/java/com/antisnore/app/MainActivity.kt:127:25 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+
+BUILD SUCCESSFUL in 23s
+35 actionable tasks: 35 executed
+john@ThinkBook15IML:~/Downloads/AntiSnore-LowPower-Balanced/AntiSnore$ 
+
